@@ -1,0 +1,9 @@
+Heisenberg mod 4: 64 elements, 16 even representatives passed
+Heisenberg mod 8: 512 elements, 128 even representatives passed
+Planes at p=3, N=4: 8 graphs checked against all 3 nonidentity powers
+Planes at p=7, N=8: 16 graphs checked against all 7 nonidentity powers
+Planes at p=31, N=16: 64 graphs checked against all 15 nonidentity powers
+Planes at p=31, N=32: 64 graphs checked against all 31 nonidentity powers
+Planes at p=127, N=64: 256 graphs checked against all 63 nonidentity powers
+Planes at p=127, N=128: 256 graphs checked against all 127 nonidentity powers
+Character equations: 352 labeled selections checked, plus 63 modular exponents

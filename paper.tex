@@ -1,0 +1,1191 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\mathop{\rm wt}}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+
+\newcommand{\bigboxtimes}{\mathop{\boxtimes}\limits}
+
+\hypersetup{pdftitle={Realization and descent for relative pivotal heights},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Realization and descent for relative pivotal heights\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that every normalized monotone matching height in
+Shen's Question 10.3 occurs over a modular category and, separately,
+over a fusion category all of whose Morita duals admit spherical
+structures. Both requirements can be imposed simultaneously for
+every profile with values in $\{0,1,2,\infty\}$. To realize unbounded
+heights while retaining spherical structures throughout a Morita
+class, we construct cyclic extensions for which every local simple
+of dimension at most two in the center has twist of $2$-part at
+most four. We also answer Shen's Question 10.5. The obstruction
+at each threshold is a \v Cech class on any connected cover of the
+chosen objects. The restriction maps along any spanning tree of
+pairs determine all thresholds through one marked finite group.
+
+\section{Matching conditions and relative height}
+\label{sec:introduction}
+
+Shen \cite[\S10.3]{Sh} asks which monotone matching heights can
+occur over a modular base and which can occur when every Morita
+dual admits a spherical structure. In the unconstrained case
+\cite[Theorem I]{Sh} realizes every monotone profile by group
+algebras over products involving the sphericalization of a
+nonpivotal fusion category. Under both extra restrictions
+\cite[Theorem 9.1]{Sh} constructs minimal obstructions of arbitrarily
+large cardinality at infinite height. Finite positive values require
+additional control. A character of high order can distinguish such
+values, but introducing it can also destroy sphericality in the
+Morita class.
+
+We work over $\mathbb C$. A pivot $j$ on a fusion category $C$
+is a monoidal natural isomorphism from the identity to the double
+dual. Its slope $s_j$ acts on a simple $X$ by the ratio of its
+left and right dimensions $d_j^L(X)/d_j^R(X)$. It is trivial
+exactly for a spherical pivot. For an indecomposable semisimple
+left module category $\mathcal M$, the pivot is \emph{matched}
+if there is a nondegenerate cyclic trace compatible with left
+partial trace, in the conventions of \cite[\S2]{Sh}. For a family
+$(\mathcal M_i)_{i\in V}$ on a finite set $V$, put
+\[
+ h(S)=\min\{k\ge0:\ \exists j,\ s_j^{2^k}=1,\ 
+             j\text{ matched to every }\mathcal M_i,\ i\in S\}.
+\]
+We set the minimum to $\infty$ when no such pivot exists.
+By \cite[Proposition 2.2]{Sh} a common pivot exists precisely
+when $h(S)$ is finite. A profile is normalized when
+$h(\varnothing)=0$. For each of the two base conditions in
+Question 10.3, normalization and monotonicity are necessary.
+
+\Needspace{6\baselineskip}
+Our results give the following converses.
+\begin{enumerate}
+\item Every normalized monotone profile occurs over a modular
+base using connected \'etale algebras
+(Theorem~\ref{thm:mod}).
+\item Every such profile occurs when the entire Morita class
+admits spherical structures (Theorem~\ref{thm:all-duals}).
+\item With both restrictions imposed at once, one explicit
+family of modular bases realizes exactly the normalized monotone
+profiles with values in $\{0,1,2,\infty\}$
+(Theorem~\ref{thm:spectrum}). A characterization with both
+restrictions and unrestricted bases remains open.
+\end{enumerate}
+
+For example, to force a single height $r$ one may try to require
+$\chi(u)^{2^r}=-1$ for the character changing the pivot.
+This calls for a character of order divisible by $2^{r+1}$.
+For a modular base one can prescribe the self-braiding of $2^r u$
+in a pointed factor. To keep all Morita duals spherical we use
+a different construction. We realize the variable character on a
+cyclic extension whose elements of order greater than four act on
+a quadratic space without preserving any Lagrangian. We prove that
+a local simple of dimension at most two never sees such elements
+in its support. This excludes the twist needed for a negative
+dimension sign in a doubled universal degree. A central commutator
+in a finite Heisenberg group supplies a fixed sign without enlarging
+these twist orders.
+
+The second question we address is what information on intersections
+detects relative height without a specified regular object
+\cite[\S10.5]{Sh}. On full sub-bicategories of a finite semisimple
+$2$-category, divide the pivots by independent trace rescalings
+at the objects. Restriction to any single corner is now injective.
+Two pieces agreeing at a common object glue by the module trace
+construction of Schaumann \cite{Sc} and Shen \cite[Theorem 5.2]{Sh}.
+The resulting descent criterion, its finite group presentation
+and rank bounds occupy Section~\ref{sec:descent}.
+
+We write $\operatorname{FPdim}$ for Frobenius--Perron dimension,
+$U(C)$ for the universal grading group, $Z(C)$ for the Drinfeld
+center, $C_A$ for right modules over an algebra, and $C_A^0$ for
+local modules over a connected \'etale algebra in a braided
+category. We write $\operatorname{Vec}_G$ for vector spaces graded
+by $G$ with ordinary associator. The change of pivot by a character
+$\chi$ multiplies right dimensions by $\chi$, left dimensions by
+$\chi^{-1}$, and the slope by $\chi^{-2}$. For a connected separable algebra $A$ the matching test
+of \cite[(7.1)]{Sh} gives
+\[
+                    j\text{ matches }C_A
+                    \quad\Longleftrightarrow\quad
+                    d_j^L(A)\ne0.
+\]
+For local modules over an algebra of trivial twist we use the
+inherited twists and the dimension formula of
+\cite[Theorems 1.17--1.18]{KO} and \cite[\S7]{ShH}.
+
+\section{Realization over modular categories}\label{sec:mod}
+
+
+
+\begin{theorem}\label{thm:mod}
+For a finite set $V$ the functions realized as matching heights
+of pairwise inequivalent indecomposable modules over one complex modular
+fusion category are exactly the monotone maps
+\[
+ f:2^V\longrightarrow\mathbb Z_{\ge0}\cup\{\infty\},
+ \qquad f(\varnothing)=0.
+\]
+The selected modules can all be taken to be categories of right modules
+over connected \'etale algebras in the base.
+\end{theorem}
+
+This answers the first question of \cite[\S10.3]{Sh}. The extra
+restriction that all Morita duals admit spherical structures is
+discussed separately. For the theorem we use two local calculations
+and an elementary construction with pointed modular categories.
+Write $t=\exp(2\pi i/16)$ and let $E$ and $\gamma$ be as in
+\cite[\S8]{Sh}. Thus $E$ is the modular category of local modules
+for the order-two simple-current algebra in
+$\mathcal C(\mathfrak{sp}_6,4)$, with positive ribbon structure,
+and $\gamma(t)=t^3$. In particular $E$ and its conjugates and
+reversals have trivial universal grading \cite[Lemma 8.1]{Sh}.
+On a line $a$ we write $q(a)$ for its self-braiding, which may
+differ from its inherited twist by the sign of its categorical dimension.
+
+\begin{lemma}\label{lem:two}
+There are modular categories $M_-,M_+$ of trivial universal grading,
+each with a connected \'etale algebra $D_\pm$ of trivial twist and a
+local line $x_\pm$ of order four with
+\[
+ d(x_-)=-1,\quad q(x_-)=t^2,\qquad
+ d(x_+)=1,\quad q(x_+)=t^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+For $M_-=E^\gamma\boxtimes E^{\rm rev}$ this is
+\cite[Lemma 8.7]{Sh}, from the conformal algebra calculation of
+\cite[\S4.2]{LZ}. For $M_+=E^\gamma\boxtimes E^\gamma$ use
+the same two steps. Condense the conformal algebra on both sides
+and then the order-two boson $\psi^\gamma\boxtimes\psi^\gamma$
+in the product of the two resulting Ising categories. Its algebra
+has trivial twist. The product of the two spins is fixed by the
+boson and centralizes it, so it splits into two local lines. More
+explicitly, the endomorphism algebra of the induced spin product
+has dimension two by adjunction. The two distinct summands each
+have that spin product as underlying object, again by adjunction.
+Their dimensions and twists are
+\[
+ (-\sqrt2)^2/2=1,\qquad t^{15+15}=t^{-2}.
+\]
+The self-braiding equals the twist since the dimension is positive.
+It has order eight, which rules out an element of order two by
+bilinearity of the associated pairing. The local category has
+Frobenius--Perron dimension four. The two condensations give one
+algebra with trivial twist by \cite[Proposition 3.16]{DMNO}.
+\end{proof}
+
+We recall the trace test used below. In a spherical base $C$, let $D$
+be connected \'etale of trivial twist and of universal degree zero.
+Take a cyclic group generated by a line $z$ in the local category
+$C_D^0$, with $q(z)=1$ and $d(z)=-1$. Suppose the underlying object
+of $z$ has degree $p$ in $U(C)$. The cyclic subgroup is isotropic
+since $q(z^j)=q(z)^{j^2}$. Its regular algebra lifts to a connected
+\'etale algebra $A$ in $C$ by \cite[Proposition 2.41]{DGNO} and
+\cite[Proposition 3.16]{DMNO}. Let $j_0$ be the chosen spherical
+pivot. For a character $\chi$ of the universal grading,
+\begin{equation}\label{eq:mark}
+ j_0\chi\text{ is matched to }C_A\quad\Longleftrightarrow\quad
+ \chi(p)=-1.
+\end{equation}
+In fact, if $N$ is the order of $z$, then
+\[
+ d^L_{j_0\chi}(A)=d(D)\sum_{b=0}^{N-1}(-\chi(p)^{-1})^b.
+\]
+The underlying dimension of each local object is its local
+dimension times $d(D)$, and $d(D)\ne0$ because $D$ has trivial twist
+\cite[Lemma 7.1]{ShH}. The summation ratio has $N$th power one
+since $N$ is even and $Np=0$. Apply \cite[(7.1)]{Sh} to the
+simple regular module $A$. This is the calculation of
+\cite[Proposition 8.9]{Sh} with variable pointed degree.
+For a positive isotropic line of degree $e$ in the uncondensed
+category the same argument imposes $\chi(e)=1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mod}]
+Monotonicity follows by restriction, and a modular category comes
+with a spherical pivot. For sufficiency it is enough to construct
+one block for a nonempty $J\subseteq V$ and
+$r\in\mathbb Z_{\ge1}\cup\{\infty\}$, of height $r$ precisely
+on sets containing $J$ and height zero elsewhere.
+
+First suppose $r<\infty$, write $m=|J|-1$ and order the labels
+of $J$ as $i_0,\ldots,i_m$. Let $n=2^{2r+3}$, let $P_n$ be the
+positive pointed modular category on $\mathbb Z_n^2$ with quadratic
+form
+\[
+ q(a,b)=\exp(2\pi i ab/n),
+\]
+and put $u=(1,-1)$, $p=2^r u$.
+Thus $q(p)=\exp(-2\pi i 2^{2r}/n)=t^{-2}$.
+
+
+Work over the modular category
+\[
+ M_-\boxtimes P_n\boxtimes Z(\operatorname{Vec}_{(\mathbb Z_2)^m}).
+\]
+In the last factor take the coordinate lines $e_1,\ldots,e_m$
+of trivial character. They span a positive isotropic subgroup.
+Assign to $i_j$ for $1\leq j\leq m$ the module for the regular
+algebra on $\langle e_j\rangle$. For $i_0$ apply
+\eqref{eq:mark} after condensing $D_-$ in the first factor to
+the line
+\[
+ z=x_-\boxtimes p\boxtimes(e_1+\cdots+e_m).
+\]
+Its self-braiding is one. Assign the regular module to labels
+outside $J$. The simultaneous equations are therefore
+\[
+ \chi(e_j)=1\quad(1\le j\le m),\qquad
+ \chi(u)^{2^r}\prod_{j=1}^m\chi(e_j)=-1.
+\]
+Together they force $\chi(u)$ to have order $2^{r+1}$. Such a
+character of that exact order exists since $u$ is primitive, and
+the slope is $\chi^{-2}$. Omitting the last equation permits the
+trivial character. Omitting any coordinate equation permits a sign
+on that coordinate alone.
+
+For $r=\infty$ replace $P_n,p$ by $M_+,x_+$, now condensing
+$D_-\boxtimes D_+$ in the first two factors. The line
+\[
+ x_-\boxtimes x_+\boxtimes(e_1+\cdots+e_m)
+\]
+again has self-braiding one and dimension $-1$. Its degree is
+$\sum e_j$ since the first two factors have trivial universal
+grading. This gives the same system with the factor
+$\chi(u)^{2^r}$ deleted. The full system is inconsistent, including
+when $m=0$. Every proper subfamily admits a sign solution.
+
+For each nonempty $J$ with $f(J)>0$ take this block with
+$r=f(J)$. Take the Deligne product of the bases and, for each
+label, the exterior product of its algebras. These are connected
+\'etale. Pivots factor on a Deligne product. A pivot matches the
+module of a product algebra exactly when it matches every factor
+by multiplicativity of left dimensions and \cite[(7.1)]{Sh}.
+Thus the height on $S$ is $\max_{J\subseteq S}f(J)=f(S)$, where
+the empty maximum is zero. To distinguish labels attach one
+additional toric code $Z(\operatorname{Vec}_{\mathbb Z_2})$ per
+label, imposing its own coordinate algebra on that label and the
+unit on the others. The extra constraints have a common positive
+pivot. The associated coordinate line fixes the class of the
+regular algebra module at its label and acts without fixed points
+on simples at every other label, proving pairwise inequivalence.
+\end{proof}
+
+\section{Realization with spherical Morita duals}
+\label{sec:all-duals}
+
+\begin{theorem}\label{thm:all-duals}
+Every monotone $f:2^V\to\mathbb Z_{\ge0}\cup\{\infty\}$ with
+$f(\varnothing)=0$ on a finite set of labels is the matching
+height of pairwise inequivalent indecomposable modules over one
+fusion category whose entire Morita class admits spherical structures.
+\end{theorem}
+
+Here the base may be unbraided. Theorem~\ref{thm:mod} and
+Theorem~\ref{thm:all-duals} treat the two restrictions in
+\cite[\S10.3]{Sh} separately. Theorem~\ref{thm:spectrum} treats
+them simultaneously for the indicated family of functions.
+
+We need a category with a character of high order but a restriction
+on the twists of small local objects in its center. A cyclic
+pointed category alone gives the character, but also gives large
+twist orders on doubles. We make the cyclic group act on two
+anisotropic quadratic planes so that every power of order greater
+than four fails to fix any Lagrangian subgroup. This bounds the
+degrees that can contribute to a small local object after any
+condensation.
+
+\subsection{Cyclic extensions}
+
+Fix $r\ge1$, write $N=2^{r+1}$ and $G=\mathbb Z/N$, and choose
+an odd prime $p\equiv-1\pmod N$. We may take $p$ arbitrarily
+large by Dirichlet's theorem. Regard the quadratic plane
+$P=\mathbb F_{p^2}$ with norm $Q(x)=x^{p+1}$ over $\mathbb F_p$
+as a metric group by composing $Q$ with the usual additive
+character of $\mathbb F_p$. Pick a norm-one element $\zeta$
+of order $N$. Let
+\[
+ A=P\oplus P,\qquad Q_A(x,y)=Q(x)+Q(y),\qquad
+ g(x,y)=(\zeta x,\zeta^3 y).
+\]
+Let $H\leq G$ be the subgroup of order four, with $1\in G$
+acting by $g$.
+
+\begin{lemma}\label{lem:plane}
+The metric group $A$ is hyperbolic. The action of $H$ preserves
+two complementary Lagrangians. Every nonidentity element of
+$G$ acts without nonzero fixed points. No element of order
+greater than four preserves a Lagrangian in $A$.
+\end{lemma}
+\begin{proof}
+Choose $c$ of norm $-1$. The two graphs $y=\pm c x^p$ are
+complementary isotropic planes. They are preserved by $H$,
+since for $\xi=\zeta^{N/4}$ one has $\xi^3=\xi^{-1}=\xi^p$.
+The fixed-point assertion follows from coprimality of $3$ and
+$N$. For an element acting by $(a,a^3)$ with $\operatorname{ord}(a)>4$,
+the two planes are irreducible modules over $\mathbb F_p$, since
+neither $a$ nor $a^3$ belongs to $\mathbb F_p$. Their eigenvalue
+pairs $\{a,a^{-1}\}$ and $\{a^3,a^{-3}\}$ are disjoint. Consequently
+every invariant plane is one of these two anisotropic summands.
+\end{proof}
+
+\begin{lemma}\label{lem:cyclic}
+There is a faithful $G$-extension $F$ of $\operatorname{Vec}_L$,
+where $L=(\mathbb F_p)^2$, with the following properties.
+\begin{enumerate}
+\item On $Z(\operatorname{Vec}_L)$ the action induced by the grading
+is the preceding action on $A$, under a hyperbolic identification.
+The restriction $F_H$ is the ordinary pointed category
+$\operatorname{Vec}_{L\rtimes H}$, respecting the grading.
+\item $F$ is pseudo-unitary, and all tensor automorphisms of its
+identity are the characters of $G$ acting by degrees. The
+order-two degree contains an invertible object $x$ of order two
+with trivial associator on its cyclic subcategory.
+\item In the relative center $Z_{F_e}(F)$ the neutral component
+is the pointed category on $A$. Each nonneutral component has
+one simple object of Frobenius--Perron dimension $p^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the two Lagrangians of Lemma~\ref{lem:plane} to identify $A$
+with $L\oplus\widehat L$. Then $H$ acts by a linear action on $L$
+and its contragredient. By \cite[Corollary 1.2 and Theorem 1.3]{ENOext}
+the action is a homomorphism to the Brauer--Picard group of
+$\operatorname{Vec}_L$. The obstruction with coefficients in $A$
+vanishes, as does the choice group $H^2(G,A)$, by coprimality.
+The remaining obstruction in $H^4(G,\mathbb C^\times)$ vanishes
+by cyclicity. The remaining choices are a torsor for
+$H^3(G,\mathbb C^\times)$ by twists of the associator.
+Over $H$ the split semidirect product gives an extension inducing
+the prescribed action, and again $H^2(H,A)=0$. The restriction
+\[
+ H^3(G,\mathbb C^\times)\longrightarrow H^3(H,\mathbb C^\times)
+\]
+is onto. Indeed under the exponential sequence these are the
+fourth integral cohomology groups of cyclic groups, generated by
+the square of the degree-two class of a faithful character, which
+restricts to the corresponding generator. Twisting the extension
+therefore gives the required restriction. Replacing the generator
+by its inverse if needed accounts for the convention for the
+action on the center.
+
+The global Frobenius--Perron dimension is $Np^2$, so $F$ is
+pseudo-unitary by weak integrality \cite[Proposition 8.24]{ENO}. The split restriction supplies
+$x$. In the crossed relative center of \cite[Theorems 3.3 and 3.5 and Remark 3.4]{GNN}, for a simple
+$X$ of degree $h\ne e$ and $a\in A$ the crossed braidings give
+\[
+ aX\simeq Xa\simeq {}^h a\,X.
+\]
+Since $1-h$ is surjective on $A$, every line in $A$ stabilizes
+$X$. Hence $XX^*$ contains every line once, giving
+$\operatorname{FPdim} X=p^2$. This exhausts the dimension $p^4$
+of the component. Finally $Z(F)$ is the equivariantization of
+the relative center. An invertible object must forget to a
+$G$-invariant neutral line, necessarily the unit. Thus
+$\operatorname{Inv}Z(F)=\widehat G$. The tensor automorphisms
+of the identity inject into this group as half-braidings on
+the unit, and all characters of the faithful grading already
+occur.
+\end{proof}
+
+\subsection{Small objects after taking local modules}
+
+Let $Y_0$ be an integral braided fusion category of Frobenius--Perron
+dimension $D_0$ a power of two, with its positive ribbon structure,
+all twists of order dividing four. Take finitely many factors
+$F_j$ of Lemma~\ref{lem:cyclic} with data $N_j,p_j,G_j,H_j,A_j$.
+Set $G=\prod G_j$, $H=\prod H_j$, and take the primes distinct
+and so large that
+\[
+                         p_j>2|G|^2D_0.
+\]
+Only the $N_j$ and $Y_0$ are needed before choosing the primes.
+Put
+\[
+              Y=Y_0\boxtimes\left(\bigboxtimes_j Z(F_j)\right)
+\]
+with positive ribbon structure. For a root of unity $\xi$ write
+$\operatorname{ord}_2(\xi)$ for the largest power of two dividing
+its order.
+
+\begin{proposition}\label{prop:small}
+For every connected \'etale algebra $B$ of $Y$ the category $Y_B^0$
+is integral. Every simple local $B$-module of Frobenius--Perron
+dimension at most two has twist $\xi$ satisfying
+$\operatorname{ord}_2(\xi)\in\{1,2,4\}$.
+\end{proposition}
+\begin{proof}
+Integrality of $Y$ follows from Lemma~\ref{lem:cyclic} and
+equivariantization. The dimension of a module is its underlying
+dimension divided by $\operatorname{FPdim}(B)$, so it is a rational
+algebraic integer and is integral. Triviality of the twist on $B$
+follows by positivity. Twists of local modules are inherited.
+
+The crossed centers of the $F_j$ give a $G$-crossed braided category
+\[
+ \mathcal R=Y_0\boxtimes\left(\bigboxtimes_j Z_{(F_j)_e}(F_j)\right)
+ \quad\text{with}\quad \mathcal R^G=Y.
+\]
+Since $G$ is abelian this grading descends to $Y$. Write $B_e$
+for the neutral component of $B$ in $Y$. It is connected \'etale
+by \cite[Corollary 3.3]{DNO}. We first record
+\begin{equation}\label{eq:grading-bound}
+ \operatorname{FPdim}(B)\le |G|\operatorname{FPdim}(B_e).
+\end{equation}
+In fact the product $B_g\otimes_{B_e} B_{g^{-1}}\to B_e$ is an
+isomorphism for $B_g\ne0$. The multiplication followed by projection onto the unit is
+nonzero on $B_g\otimes B_{g^{-1}}$ by the nondegenerate pairing
+of \cite[Remark 3.4]{DMNO}. Take a section
+$\mathbf1\to B_g\otimes B_{g^{-1}}$ of this map. Its product in
+$B_e$ is the unit by connectedness, with the projection normalized
+to split the unit.
+For any $h$, prepend this map to $B_{gh}$ and multiply the last
+two factors. This inverts
+$B_g\otimes_{B_e}B_h\to B_{gh}$, using the balancing relation
+on the product of the middle factors in the reverse composite.
+Each nonzero $B_g$ is a local $B_e$-module by commutativity of $B$.
+It is thus invertible as a local module and its underlying
+Frobenius--Perron dimension is $\operatorname{FPdim}(B_e)$
+\cite[proof of Lemma 3.5]{DNO}, proving
+\eqref{eq:grading-bound}.
+
+Let $A$ denote the image of $B$ in $\mathcal R$ under the forgetful
+functor. The neutral algebra $A_e$ is \'etale and splits into
+connected factors $A_\lambda$. Its primitive unit idempotents
+are permuted transitively by $G$, since their invariant functions
+form $\operatorname{Hom}_Y(\mathbf1,B_e)$ of dimension one.
+In particular there are at most $|G|$ factors and their dimensions
+agree. The neutral category is $Y_0$ times the pointed categories
+on the $A_j$. Each factor has the form
+\[
+ A_\lambda=D_\lambda\boxtimes\left(\bigboxtimes_j
+                 \mathcal A(K_{j,\lambda})\right),
+ \qquad K_{j,\lambda}\subseteq A_j\ \text{isotropic}.
+\]
+Indeed the product description of connected \'etale algebras
+\cite[Theorem 3.6]{DNO} has no common nontrivial fusion subcategory
+between local factors of relatively prime prime-power dimensions.
+For clarity, even in a degenerate factor, the local category is a
+fusion subcategory of the module category, whose dimension is the
+original dimension divided by that of its algebra. These dimensions
+are integers by integrality and can have no new prime divisors.
+In a pointed factor $\mathcal A(K)$ has underlying object
+$\bigoplus_{a\in K}a$ with the compatible, possibly
+cocycle-twisted, multiplication. Indeed multiplication by any
+line occurring in the algebra gives a nonzero module morphism from
+the translated regular module to the regular module. Both are
+simple modules, so this map is an isomorphism. Thus the support
+is a subgroup, all multiplicities are one, and all component
+products are nonzero. Commutativity then gives isotropy. Hence
+\[
+ \operatorname{FPdim}(D_\lambda)\le D_0,\qquad
+ |K_{j,\lambda}|\le p_j^2.
+\]
+
+Take a simple local module as in the statement and let $M$ denote
+its image in $\mathcal R$. For a nonzero homogeneous component
+$M_g$ choose an idempotent $\lambda$ acting nontrivially there
+on the right. Locality forces $g\lambda=\lambda$. Indeed double
+braiding a vector of the unit idempotent past degree $g$ carries
+that idempotent to its $g$-translate by the equivariantized
+braiding formula. Composing with the action gives equal projections
+for $\lambda$ and $g\lambda$, which would be orthogonal if distinct.
+Consequently $g_j$ preserves $K_{j,\lambda}$ for each $j$.
+
+Put $I=\{j:g_j\ne e\}$. Every simple constituent of the corresponding
+piece $M_{g,\lambda}$ has dimension at least
+$\prod_{j\in I}p_j^2$ by Lemma~\ref{lem:cyclic}. For $j\notin I$
+the right action of $K_{j,\lambda}$ translates the neutral pointed
+labels freely. The maps of the individual lines act invertibly by
+the group multiplication in the algebra. Counting one orbit and
+using \eqref{eq:grading-bound} gives
+\[
+ \left(\prod_{j\in I}p_j^2\right)
+ \left(\prod_{j\notin I}|K_{j,\lambda}|\right)
+ \le \operatorname{FPdim}(M)
+ \le 2 |G|^2 D_0\prod_j |K_{j,\lambda}|.
+\]
+If any active $K_{j,\lambda}$ had order less than $p_j^2$, the
+ratio $p_j^2/|K_{j,\lambda}|$ would be at least $p_j$, contradicting
+the choice of primes. Thus each active subgroup is Lagrangian
+and $g$ belongs to $H$ by Lemma~\ref{lem:plane}.
+
+It follows that the underlying object of the local module in $Y$
+has only degrees in $H$. On this subcategory restrict half-braidings
+in each factor to $(F_j)_{H_j}$. This gives a faithful braided
+tensor functor to
+\[
+ Y_0\boxtimes\left(\bigboxtimes_j Z(\operatorname{Vec}_{L_j\rtimes H_j})\right).
+\]
+It preserves the positive pivotal structures, hence twists. Every
+element of $L_j\rtimes H_j$ has order dividing $4p_j$, since its
+fourth power lies in the elementary abelian group $L_j$.
+The twist on a simple of an untwisted group center is the action
+of the corresponding group element in its centralizer representation.
+The $2$-part of every twist order in the target therefore divides
+four. This proves the proposition.
+\end{proof}
+
+\subsection{The twist test}
+
+\begin{lemma}\label{lem:phase}
+For $Y$ as in Proposition~\ref{prop:small}, every connected
+\'etale algebra in $E^\gamma\boxtimes E^{\rm rev}\boxtimes Y$
+has trivial twist for the product ribbon structure.
+\end{lemma}
+\begin{proof}
+First consider any connected \'etale algebra in
+$E^{\rm rev}\boxtimes Y$. After taking local modules over the
+factor intersections, \cite[Theorem 3.6]{DNO} leaves a graph algebra
+between common fusion subcategories. By
+\cite[Lemmas 8.1--8.3]{Sh} the first local factor is either
+$E^{\rm rev}$ or the reverse Ising category with spin twist
+$t^{-5}$. The other factor is integral by Proposition~\ref{prop:small}.
+In the first case the graph is trivial because $E^{\rm rev}$ is
+simple and nonintegral. No simple of dimension $\sqrt2$ then occurs, since
+for each nonunit simple $X$ the object $XX^*$ contains the unit
+and at least one noninvertible constituent. Thus
+$\operatorname{FPdim}(X)>\sqrt2$.
+For the Ising factor only the pointed subcategory can enter the
+graph, which consequently has dimension one or two.
+A local simple of dimension $\sqrt2$ for that graph has underlying
+dimension either $\sqrt2$ or $2\sqrt2$. Integrality on the other
+side forces every constituent to be the spin times a simple of
+dimension at most two. Its twist is thus
+\begin{equation}\label{eq:spin}
+                   t^{-5}\xi,\qquad\operatorname{ord}_2(\xi)\le4,
+\end{equation}
+by Proposition~\ref{prop:small} and inheritance of twists.
+
+Now separate $E^\gamma$ from the remaining positive factors in the
+algebra of the statement. Its intersections have trivial twist by
+positivity and Galois transport. On the graph remaining after these
+two condensations, a simple $X$ in the first common subcategory is
+paired with $\phi(X)^*$ on the other side. Transporting the positive
+ribbon pivot through the braid-reversing equivalence gives, as in
+\cite[(8.3)]{Sh},
+\[
+ \theta_X\theta_{\phi(X)}
+       =d(X)/\operatorname{FPdim}(X)\in\{1,-1\}.
+\]
+A nonunit entry in an uncondensed $E^\gamma$ is excluded by the
+strict absolute dimension inequality of \cite[Lemma 8.1]{Sh}.
+The only possible negative sign is the spin of the conjugate Ising
+category, with twist $t^{15}$ and dimension $-\sqrt2$. Its partner
+would have twist \eqref{eq:spin}. A negative product would require
+$t^{10}\xi=t^8$, or $\xi=t^{-2}$ of order eight, a contradiction.
+Hence the graph and the original algebra have trivial twist.
+\end{proof}
+
+We need two fixed ingredients. For the first, let $P_4$ be the
+positive pointed modular category on $\mathbb Z/4$ with generator
+$s$ and $q(s)=t^{-2}$. In
+\[
+ R=E^\gamma\boxtimes E^{\rm rev}\boxtimes P_4
+\]
+lift the regular algebra on the isotropic line $x_-\boxtimes s$
+over $D_-$ of Lemma~\ref{lem:two}. As in the proof of
+\cite[Theorem 9.1]{Sh}, this gives a Lagrangian algebra $A_0$,
+and changing the product pivot by the sign on $s$ gives it trivial
+twist. Indeed the two signs cancel on the generator of the local
+algebra. Write $F_0=R_{A_0}$. Its center identifies with $R$, with
+free induction the forgetful functor \cite[Corollary 4.1]{DMNO}.
+The center criterion \cite[Corollary 8.2]{ShH} gives a spherical
+structure on $F_0$. No nonidentity invertible lies in $A_0$, since
+the only candidates are powers of $s$ and the multiplicity of
+$s^a$ in $A_0$ is the multiplicity of the local unit in $x_-^a$.
+A nontrivial half-braiding on the unit would give such a central
+constituent, so $\operatorname{Aut}_\otimes(\mathrm{id}_{F_0})=1$.
+The image of $s$ in $F_0$ is a line of order four. Its dimension
+is $-1$, since the induced spherical structure on $R$ makes $A_0$
+have nonzero dimension, while the unsigned product structure gives
+it dimension zero by \eqref{eq:mark}. These are the only two
+spherical choices on $R$.
+
+For the second ingredient let $Q$ be the Heisenberg group of triples
+$(a,b,c)$ over $\mathbb Z/8$ with multiplication
+\[
+ (a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab').
+\]
+The line $z=(0,0,1)$ in $\operatorname{Vec}_Q$ is central, has
+order eight and is a commutator. Its dimension is one for every
+pivot. All simples of $Z(\operatorname{Vec}_Q)$ in twice the
+universal grading group have twists of order dividing four.
+Indeed they centralize every order-two invertible in the center
+by the monodromy grading. Write a simple as a conjugacy class
+with representative $w=(a,b,c)$ and centralizer representation
+$\pi$. Centralizing the two sign characters on $a,b$ forces both
+coordinates even, and centralizing $z^4$ with trivial representation
+gives $\pi(z^4)=1$. But
+\[
+ w^4=(4a,4b,4c+6ab)=z^{4c}.
+\]
+The twist, given by the scalar action of $w$, therefore has fourth
+power one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-duals}]
+For each nonempty $J\subseteq V$ of positive finite value
+$r=f(J)$ take one category $F_J$ from Lemma~\ref{lem:cyclic} for
+this $r$. We also use an elementary abelian $2$-group $D$ with
+coordinates specified below. Set
+\[
+ C=F_0\boxtimes\operatorname{Vec}_Q
+       \boxtimes\operatorname{Vec}_D\boxtimes\left(\bigboxtimes_J F_J\right).
+\]
+We first verify the assertion about all its Morita duals.
+Take for $Y_0$ the product of the subcategories on doubled universal
+degrees of $P_4$, $Z(\operatorname{Vec}_Q)$ and
+$Z(\operatorname{Vec}_D)$, with positive pivots. They are integral
+of power-of-two dimension. Their twists have order dividing four
+by the preceding calculation and the explicit quadratic forms.
+Choose the primes in the $F_J$ as in Proposition~\ref{prop:small}.
+The full subcategory on doubled universal degrees of $Z(C)$ lies
+inside $E^\gamma\boxtimes E^{\rm rev}\boxtimes Y$.
+The sign change on $P_4$ is trivial on these degrees.
+Apply Lemma~\ref{lem:phase} and \cite[Theorem 7.1]{Sh} to conclude
+that every Morita dual of $C$ admits a spherical structure.
+
+Let $b=s\boxtimes z$ in the first two factors of $C$, with $s$
+now denoting the free image. Every pivot gives $b$ dimension $-1$.
+The cyclic associator of this order-eight line is trivializable
+because the quadratic form pulled back from $P_4$ to $\mathbb Z/8$ is
+$a\mapsto t^{-2a^2}$, realized by the bicharacter $t^{-2ac}$ in
+variables $a,c$, and the $Q$ factor is untwisted. Use
+\cite[Proposition 2.41]{DGNO} and the free tensor functor to
+transport a coherent multiplication. Write $x_J$ for the
+order-two line of $F_J$ in the degree of order two, and put
+$x_J=\mathbf1$ when $f(J)=\infty$. Together with the coordinate
+lines of $D$ these lines admit simultaneous ordinary group
+multiplication, since they come from separate tensor factors.
+
+For each nonempty $J$ with $f(J)>0$, choose $i_0\in J$ and give
+$D$ a fresh coordinate $e_{J,i}$ for each $i\in J\setminus\{i_0\}$.
+Assign to $i$ the generator $e_{J,i}$ and assign to $i_0$ the
+generator
+\[
+                     b\,x_J\prod_{i\in J\setminus\{i_0\}} e_{J,i}.
+\]
+Use at each label the regular group algebra on the subgroup
+generated by all its assigned lines. It is connected and separable.
+A pivot matches its module exactly when the dimensions of these
+generators are all one, by summing the dimension character over
+the subgroup and using \cite[(7.1)]{Sh}.
+
+The equations of a full block require all its coordinates to
+have sign $+1$ and $x_J$ to have dimension $-1$. For
+$f(J)=\infty$ this is inconsistent. For finite $r=f(J)$ the
+character of $G_J$ must be nontrivial on the unique involution.
+It then has order $2^{r+1}$ and the corresponding slope has order
+$2^r$. If a label is omitted from the block the equations admit
+a sign solution by taking all signs positive if $i_0$ is
+absent and changing a missing coordinate otherwise. The factors and coordinates
+used for the variable characters are independent. The shared line
+$b$ has the same dimension for every pivot and contributes no
+variable. Thus the minimum height on a subfamily $S$ is the maximum
+of $f(J)$ over $J\subseteq S$, as required.
+Finally add a fresh order-two coordinate to $D$ for each label
+and its generator to that label alone, as in
+Theorem~\ref{thm:spectrum}. These coordinates distinguish the
+modules without changing their heights.
+\end{proof}
+
+\section{Simultaneous realization through height two}
+\label{sec:sphericalduals}
+
+The preceding construction has a second application with a modular
+base and a spherical structure on every Morita dual. We use
+$Q_4$, the Heisenberg group of triples over $\mathbb Z/4$ with
+the multiplication used for $Q$ in Section~\ref{sec:all-duals}.
+Set $G_n=(\mathbb Z/8)^n$ and
+\[
+ B_n=E^\gamma\boxtimes E\boxtimes
+             Z(\operatorname{Vec}_{Q_4\times G_n}).
+\]
+Here the second copy of $E$ has its original braiding.
+
+\begin{theorem}\label{thm:spectrum}
+Every Morita dual of every $B_n$ admits a spherical structure.
+As $n$ varies, the matching heights on pairwise inequivalent
+indecomposable modules over $B_n$ are exactly the monotone maps
+\[
+ f:2^V\longrightarrow\{0,1,2,\infty\},\qquad f(\varnothing)=0 .
+\]
+\end{theorem}
+
+The auxiliary group $Q_4$ matters even for a single module.
+Without it the singleton heights are at most one by the proof of
+\cite[Proposition 8.8]{Sh} with $n$ hyperbolic pairs of order
+eight. Its central commutator supplies a line of order four whose
+dimension is fixed by every pivot.
+
+\begin{proof}[Proof of the upper bounds]
+Let $P=Z(\operatorname{Vec}_{Q_4\times G_n})$. Its subcategory
+on doubled universal degrees is integral with twists in $\{\pm1\}$.
+For $Q_4$ use the calculation in Section~\ref{sec:all-duals}
+with $w^2=(2a,2b,2c+ab)=z^{2c}$ for even $a,b$, and $\pi(z^2)=1$
+for the centralizer representation. The remaining hyperbolic
+pointed factors have quadratic form $t^{2a\cdot b}$, a sign on
+doubles. In a nondegenerate braided category the universal grading
+group identifies via monodromy with the character group of the
+invertible objects. The invertibles of $Z(\operatorname{Vec}_{Q_4})$
+are pairs of a central element and a group character, so their
+exponent divides four. Consequently $U(B_n)$ has exponent dividing
+eight and every slope is killed by four.
+
+Write $V_0=E\boxtimes E^{\rm rev}$. The subcategory of $Z(B_n)$
+on doubled degrees is
+\[
+ V_0^\gamma\boxtimes V_0\boxtimes R,
+\]
+where $R$ is the product of the doubled-degree parts of $P$ and
+$P^{\rm rev}$. We extend \cite[Propositions 8.5--8.6]{Sh} from
+pointed to integral $R$ with sign twists.
+
+First, after any connected \'etale condensation in $V_0\boxtimes R$,
+a local simple of dimension $\sqrt2$ has twist $t^a$ with
+$a\equiv\pm5\pmod8$. Indeed take the local categories of the two
+factor intersections and then the graph algebra of
+\cite[Theorem 3.6]{DNO}. The $R$ side remains integral with sign
+twists. The graph therefore has integral dimension and pairs only
+objects of integral dimension. On the $V_0$ side use
+\cite[Lemma 8.3]{Sh}. The pointed alternative gives no simple
+of dimension $\sqrt2$. Any surviving copy of $E$ up to reversal
+splits off from the graph. Otherwise a simple in the graph
+subcategory with a nonunit entry there, tensored with its dual,
+would contain a nonunit simple of that $E$ factor alone, which
+has nonintegral dimension. These split factors contribute only
+their units to a local simple of dimension $\sqrt2$. In the
+remaining factors there are at most two Ising entries with
+opposite braidings. The underlying dimension of the local simple
+is an integral multiple of $\sqrt2$, so each constituent has
+exactly one spin entry. Its twist gives the asserted congruence.
+
+Now separate $V_0^\gamma$ from $V_0\boxtimes R$ in any connected
+\'etale algebra. As in Lemma~\ref{lem:phase}, on every paired
+simple in the resulting graph one has $|d|=\operatorname{FPdim}$.
+Hence there are no nonunit entries on surviving $E^\gamma$
+factors by \cite[Lemma 8.1]{Sh}. By \cite[Lemma 8.3]{Sh} a
+negative dimension sign on the first side requires just one
+conjugate spin among at most two. Its dimension is $-\sqrt2$ and
+its twist exponent is $\pm15$ modulo eight. The second side
+would have to have exponent $\pm1$ modulo eight, contradicting
+the preceding paragraph. Thus the twist of every such algebra
+is trivial. The conclusion about all Morita duals follows from
+\cite[Theorem 7.1]{Sh}.
+\end{proof}
+
+\begin{proof}[Proof of realization in Theorem~\ref{thm:spectrum}]
+Use the calculation in the proof of \cite[Proposition 8.8]{Sh}
+on $E^\gamma\boxtimes E$. Condensing the two conformal algebras
+and the diagonal order-two boson gives a connected \'etale algebra
+$D$ of trivial twist. In the local pointed category of dimension
+four a split spin product $y$ has
+\[
+ d(y)=-1,\qquad \theta_y=t^{15+5}=t^4,\qquad q(y)=t^{12}=-i .
+\]
+The line has order two. Otherwise it would generate a cyclic group
+of order four with degenerate associated pairing, since $q(y)^2=-1$
+has order two. This contradicts nondegeneracy of local modules.
+
+In $Z(\operatorname{Vec}_{Q_4})$ take the central flux $z=(0,0,1)$
+with trivial representation. It has order four and has trivial
+monodromy with every invertible since $z$ is a commutator.
+Its universal degree is therefore zero. Consequently
+$b=y\boxtimes z$ in the local category has order four, fixed
+dimension $-1$ and trivializable cyclic associator.
+Indeed $q(b)=-i$ and the form $a\mapsto(-i)^{a^2}$ is realized by
+the bicharacter $(a,c)\mapsto(-i)^{ac}$ with trivial associator.
+Apply \cite[Proposition 2.41]{DGNO}.
+
+Use independent coordinates in the first copy of $G_n$ in the
+hyperbolic pointed factor. For every nonempty $J$ with $f(J)=r>0$
+choose $i_0\in J$. Give each remaining $j\in J$ a fresh coordinate
+line $e_{J,j}$ of order eight, and for finite $r$ use a further
+coordinate line $u_J$ of order eight. Assign to $j$ its line and
+to $i_0$ the generator
+\[
+                 b\prod_{j\in J\setminus\{i_0\}}e_{J,j}
+                   \begin{cases}
+                     u_J^{2^r} & r<\infty,\\
+                     \mathbf1 & r=\infty .
+                   \end{cases}
+\]
+At each label take the ordinary group algebra $L$ on its assigned
+subgroup in the local category. The lines have simultaneous
+coherent multiplication, since $b$ and the ordinary group
+coordinates lie in separate factors. These algebras are
+connected and separable.
+
+View $L$ as an algebra of $B_n$ by composing its relative product
+with $L\otimes L\to L\otimes_D L$ and its unit with
+$\mathbf1\to D$. It remains connected by free module adjunction.
+The separability idempotent of $D$ splits $L\otimes L\to
+L\otimes_D L$ by a map of $L$-bimodules. Explicitly, insert the
+image of $1$ under a bimodule splitting of the multiplication
+of $D$ between the two factors and apply the two $D$-actions.
+Balancing follows from the bimodule identity of the splitting,
+and the outer $L$-actions commute with the inner $D$-actions
+by associativity. Compose this map with the relative separability
+section of $L$.
+
+Every character of $U(B_n)$ is trivial on the first two factors
+and on $z$. The dimension of the lifted algebra under the changed
+pivot is $d(D)$ times the sum of the corresponding dimension
+character on its local subgroup. Thus \cite[(7.1)]{Sh} gives
+exactly the equations that all assigned lines have dimension one.
+A full block of finite value requires the character on $u_J$
+to have order $2^{r+1}$. A full infinite block gives a contradiction.
+Every proper subset permits a sign solution, as before. These
+conditions are independent between blocks. Extra private order-eight
+coordinates distinguish the labels by the fixed-simple test in
+Theorem~\ref{thm:mod}. This proves the theorem.
+\end{proof}
+
+\section{Descent over connected covers}\label{sec:descent}
+
+We answer \cite[\S10.5]{Sh} using reduced pivots. The reduction
+forgets one independent trace normalization at each object. It preserves
+all corner pivots and all their slopes. The cover only has to be
+connected. In particular a spanning tree of the two-object
+sub-bicategories suffices, with their restriction maps to the corners.
+
+Let $S$ be a finite nonempty connected family of simple objects
+of a complex finite semisimple $2$-category. Use the full
+sub-bicategories on nonempty $T\subseteq S$, with no condition
+involving an ambient monoidal product. For $u:i\to j$ write $u^R$
+for its right adjoint. A pivot is a natural isomorphism $u\to u^{RR}$
+compatible with units and composition. Write $H(T)$ for relative
+pivotal height, with the slope bound imposed on each endomorphism
+category as in \cite[\S5.1]{Sh}. Nonzero composable simple
+$1$-cells have nonzero composite, since the unit occurs in the
+product of the first with its adjoint. Hence any two objects in
+the connected family admit a nonzero connecting $1$-cell.
+
+Let $A(T)$ be the group of monoidal natural automorphisms of the
+identity on the associated multifusion category modulo the subgroup
+\[
+ u:i\to j\quad\longmapsto\quad t_jt_i^{-1}\,\mathrm{id}_u,
+ \qquad (t_i)\in(\mathbb C^\times)^T.
+\]
+Let $\mathcal P(T)$ be the set of pivots modulo this same subgroup.
+When nonempty it is an $A(T)$-torsor. We use additive notation for
+this action. Let $\mathcal P_k(T)$ denote the classes with all corner
+slopes killed by $2^k$, for $k\ge0$.
+
+\begin{lemma}\label{lem:corner}
+Restriction to any one corner is injective on $A(T)$ and on
+$\mathcal P(T)$. In particular $A(T)$ is finite abelian.
+For $p\in\mathcal P(T)$ the inverse slope $\sigma(p)=d^R_p/d^L_p$
+defines a class in $A(T)$ satisfying
+\[
+ \sigma(p+a)=\sigma(p)+2a.
+\]
+Its order is the common order of the corner slopes. Thus a nonempty
+$\mathcal P_k(T)$ is a torsor under $A_k(T)=A(T)[2^{k+1}]$.
+\end{lemma}
+\begin{proof}
+A representative of $a\in A(T)$ is a system of nonzero scalars
+$a_u$ on simple $1$-cells, multiplicative on every simple summand
+of a composite. Suppose it restricts to the identity at $i$. For
+any two simples $u,v:i\to j$ the nonzero product $u^Rv$ forces
+$a_u=a_v$, since $a_{u^R}=a_u^{-1}$. Denote this common value by
+$t_j$. Composing on the right with such a $u$ gives
+$a_w=t_\ell/t_j$ for every simple $w:j\to\ell$. This proves the two
+injections by taking ratios. The corner group is finite abelian,
+being the character group of the universal grading group of a fusion
+category.
+
+The traces of simple $1$-cells are nonzero. Their ratio is
+multiplicative on simple summands by \cite[Lemma 5.1 and (5.1)]{Sh}.
+The right trace acquires $a_u$ and the left trace $a_u^{-1}$,
+which proves the formula and independence of the representative.
+The injection into each corner preserves the order, and the torsor
+claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:twoopen}
+If $U,V\subseteq S$ meet, restriction induces bijections
+\[
+ \mathcal P(U\cup V)\simeq
+ \mathcal P(U)\times_{\mathcal P(U\cap V)}\mathcal P(V),\qquad
+ A(U\cup V)\simeq A(U)\times_{A(U\cap V)}A(V).
+\]
+The same statements hold with the subscript $k$.
+\end{lemma}
+\begin{proof}
+Choose a common object $i$. Equality of the two restrictions at
+$i$ is equivalent to equality on $U\cap V$ by
+Lemma~\ref{lem:corner}. For pivots, make $i$ temporarily the regular
+object, identifying the component with modules over
+$C=\operatorname{End}(i)^{\rm mop}$ as in \cite[Theorem 5.2]{Sh}.
+After tensor reversal the two local classes give the same pivot
+on $C$ and a matched trace on each module $\operatorname{Hom}(i,j)$
+in either piece. Choose one such trace for each $j$ and use the
+regular left trace at $i$. The trace construction
+\cite[Theorem 4.5 and Corollary 4.6]{Sc}, in the right-adjoint
+convention of \cite[proof of Theorem 5.2]{Sh}, yields a pivot on
+the union having the prescribed regular pivot. Indeed its regular
+trace condition applied at the unit to right multiplication by a
+simple object recovers the prescribed dimension there, and these
+nonzero dimensions determine the pivot. The restriction injections
+now give both prescribed local classes and uniqueness. Trace
+rescalings act by the displayed object scalars. No choice of $i$
+appears in the resulting class.
+
+For automorphisms, take representatives with the same scalars $a_x$
+at $i$. In the module description, let $b^j_m$ be their scalars on
+simple connecting functors $m:i\to j$, using either piece containing
+$j$. Thus $b^j_n=a_x b^j_m$ on every simple $n\subseteq x m$,
+and one uses $b^i_x=a_x$ at the regular module. For a module
+functor $F:j\to\ell$ define the natural endomorphism
+\[
+ a_F=b^\ell F\circ F(b^j)^{-1}.
+\]
+Here the $b^j$ are ordinary natural automorphisms of the identity
+of each semisimple module category. The two factors $a_x$ cancel
+in the module constraint, so $a_F$ is a module transformation.
+The middle factors cancel under composition of functors. These
+endomorphisms are natural in module transformations and recover
+$a_x$ on the regular corner. Apply Lemma~\ref{lem:corner} to
+obtain the desired restrictions and uniqueness. The order conditions
+can be tested at $i$.
+\end{proof}
+
+\begin{theorem}\label{thm:descent}
+Let $\mathcal U=(U_\alpha)$ be a cover of $S$ by nonempty sets with
+connected intersection graph. At every threshold $k$ such that all
+$\mathcal P_k(U_\alpha)$ are nonempty there is a canonical class
+\[
+ \omega_k(\mathcal U)\in
+ \check H^1(\mathcal U,A_k),\qquad
+ H(S)\le k\quad\Longleftrightarrow\quad\omega_k(\mathcal U)=0.
+\]
+It is independent of a regular object and of the choices and scales
+of module traces. The classes are compatible under raising $k$
+and under refinement through connected covers. For a disconnected
+intersection graph one may add two-object sets joining its components
+along a tree and use this criterion.
+\end{theorem}
+\begin{proof}
+Use the ordinary alternating \v Cech cochain groups, taking one
+copy of $A_k(U_{\alpha_0}\cap\cdots\cap U_{\alpha_q})$ for each
+nonempty intersection with ordered distinct indices. The
+differential is the alternating sum of restrictions. Choose
+$p_\alpha\in\mathcal P_k(U_\alpha)$, and on each overlap set
+$c_{\alpha\beta}=p_\beta-p_\alpha$ after restriction. The sum
+around each triple intersection vanishes. Changing the choices
+adds a coboundary. Thus the class is defined as asserted, with
+the stated compatibilities.
+
+A global class has zero obstruction. Conversely, vanishing lets
+us translate the local classes by a zero-cochain to make them
+agree on overlaps. Order the pieces so that each after the first
+meets the preceding union. At any step the class already glued
+and the new one agree at a common object. By
+Lemma~\ref{lem:corner} they agree on the entire intersection.
+Apply Lemma~\ref{lem:twoopen} inductively. This also proves that the
+glued reduced class is unique for fixed compatible local classes.
+\end{proof}
+
+The groups and restriction maps in this statement are intrinsic.
+A biequivalence transports them by the canonical adjoint comparisons,
+preserves scalar traces, and carries object scalars to object scalars.
+An identification of the individual pieces without their restriction
+maps does not supply the differences $c_{\alpha\beta}$.
+
+\subsection{One finite group for all thresholds}
+The following description packages all the tests, including local
+failures, into a single computation. For a nonempty connected $T$
+put
+\[
+ R(T)=A(T)\sqcup\mathcal P(T).
+\]
+The first summand has parity zero and the second parity one. If
+$\mathcal P(T)$ is empty retain only $A(T)$. Addition of an even
+and an odd element is the torsor action and addition of two odd
+elements is
+\[
+ p+q=\sigma(p)+(q-p)\quad\text{in }A(T).
+\]
+Lemma~\ref{lem:corner} makes this symmetric and associative.
+Equivalently, after temporarily choosing $p$ this is the abelian
+extension obtained by adjoining a generator with $2p=\sigma(p)$.
+In particular $R(T)$ is a finite abelian group and every restriction
+is a parity-preserving injection. This is the group dual to the
+marked construction in \cite[Theorem 3.1]{Sh} at a pivotal single
+corner, before removing the odd part.
+
+\begin{corollary}\label{cor:tree}
+For any spanning tree on $S$ one has a canonical identification
+\[
+ R(S)\simeq
+ \left\{(r_e)\in\prod_{e} R(e):
+ r_e|_i=r_{e'}|_i\ \text{whenever }i\in e\cap e'\right\}
+\]
+when $|S|\ge2$. Let $D=\widehat{R(S)}$ and
+$\varepsilon(r)=(-1)^{\mathrm{parity}(r)}$. Then
+\[
+ H(S)=\sup\{j\ge0:\varepsilon\in2^jD\},
+\]
+with value $\infty$ for the trivial character. The dual group $D$
+can be computed by taking the direct sum of the dual edge groups
+and quotienting by the differences of the two images of each
+common vertex character for incident edges.
+\end{corollary}
+\begin{proof}
+The formula for $R$ follows from Lemma~\ref{lem:twoopen} by adjoining
+one leaf at a time. Agreement at a vertex forces equal parity.
+The dual presentation follows from exactness of character duality
+for finite abelian groups. A threshold $k$ is attained precisely
+when $R(S)[2^{k+1}]$ contains an odd element, since $2p=\sigma(p)$.
+The annihilator of that torsion subgroup is $2^{k+1}D$. This proves
+the height formula.
+\end{proof}
+
+\subsection{Rank bounds on all corners and connecting categories}
+
+The restriction injections give quantitative information without
+choosing a regular object. For $i,j\in S$ write
+$r_{ij}$ for the number of simple $1$-cells $i\to j$, and put
+$T=\{i,j\}$, of size one if $i=j$.
+
+\begin{proposition}\label{prop:rank}
+Suppose $S$ is a minimal obstruction at threshold $k$, that is,
+$H(S)>k$ while each proper subset has height at most $k$. Write
+$n=|S|$.
+\begin{enumerate}
+\item If $H(S)=r<\infty$, then $r_{ij}\ge 2^{r+n-|T|}$.
+\item If $H(S)=\infty$ and $T\subsetneq S$, then for every
+$a\in S\setminus T$,
+\[
+                  r_{ij}\ge 2^{H(S\setminus\{a\})+n-|T|-1}.
+\]
+\end{enumerate}
+For a nonempty minimal obstruction consisting of $m$ modules over a fixed
+base $C$, these arguments give respectively
+$\operatorname{rk}(C)\ge 2^{r+m}$ and
+$\operatorname{rk}(C)\ge 2^{m-1+\max_a h(S\setminus\{a\})}$.
+\end{proposition}
+\begin{proof}
+First $r_{ij}\ge |A(T)|$. Fix a simple $u:i\to j$. For a simple
+$v:i\to j$ the function $a\mapsto a_v/a_u$ is independent of
+object scalars. To obtain an arbitrary character of $A(T)$,
+use Lemma~\ref{lem:corner} to extend it to the corner automorphism
+group. This character is evaluation at a simple object $x$ of
+the $i$th corner. Here the universal grading is faithful and its abelianization
+is dual to the corner automorphism group. Take any simple constituent
+$v$ of $ux$.
+
+Choose $p_a$ of slope killed by $2^k$ on $S\setminus\{a\}$
+for each $a\notin T$. In the finite case choose $p$ on the full
+family of slope order $2^r$. Inside $A(T)$ put
+$u_a=p_a|_T-p|_T$. For each $b\notin T$ the subgroup
+$A(T\cup\{b\})$ contains $A(S)$ and every $u_a$ with $a\ne b$.
+It excludes $u_b$, since otherwise we could extend $p_b$ to
+$T\cup\{b\}$ by translating $p$ and then glue by
+Lemma~\ref{lem:twoopen}, violating minimality. Each $u_a$ has
+$2$-power order by the formula for $\sigma$. Thus the group
+generated by their images modulo $A(S)$ needs at least $n-|T|$
+generators. Indeed any relation with an odd coefficient would
+express the corresponding element through the others, since
+multiplication by an odd integer is invertible. Finally $A(S)$
+contains $\sigma(p)$ of order $2^r$, giving the first estimate.
+
+In the infinite case choose $p_a$ of least slope order and put
+$u_b=p_b|_T-p_a|_T$ for $b\notin T\cup\{a\}$.
+Use $A(S\setminus\{a\})$ in place of $A(S)$.
+The same exclusion argument applies, since $p_a$ is already
+defined on $T\cup\{b\}$. This gives the second estimate.
+The fixed-base argument is identical with $T$ the regular
+corner. The proof only uses the deletion hypotheses away from
+$T$, so no assumption on deleting the regular corner is needed.
+\end{proof}
+
+For finite height the fixed-base estimate extends the rank part of
+\cite[Theorem 2.3]{Sh} from threshold zero to every threshold.
+For an infinite obstruction the second estimate also records the
+heights of the one-label deletions.
+
+\section*{Acknowledgment}
+I chose to investigate the pivotal and spherical structures in
+Yilong Wang's questions on braided fusion categories and asked
+for results extending the known existence criteria. In pursuing
+this direction Astra, an AI assistant from OpenAI, identified
+Shen's questions on matching and descent, developed the constructions
+and proofs, checked the arguments against the cited sources and
+drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DMNO}
+A. Davydov, M. M\"uger, D. Nikshych and V. Ostrik,
+The Witt group of non-degenerate braided fusion categories,
+\arxiv{1009.2117}.
+\bibitem{DNO}
+A. Davydov, D. Nikshych and V. Ostrik,
+On the structure of the Witt group of braided fusion categories,
+\arxiv{1109.5558}.
+\bibitem{DGNO}
+V. Drinfeld, S. Gelaki, D. Nikshych and V. Ostrik,
+On braided fusion categories I, \arxiv{0906.0620v3}.
+\bibitem{ENO}
+P. Etingof, D. Nikshych and V. Ostrik,
+On fusion categories, \arxiv{math/0203060}.
+\bibitem{ENOext}
+P. Etingof, D. Nikshych and V. Ostrik,
+Fusion categories and homotopy theory, \arxiv{0909.3140}.
+\bibitem{GNN}
+S. Gelaki, D. Naidu and D. Nikshych,
+Centers of graded fusion categories, \arxiv{0905.3117}.
+\bibitem{KO}
+A. Kirillov Jr. and V. Ostrik,
+On a $q$-analogue of the McKay correspondence and the ADE
+classification of $\widehat{\mathfrak{sl}}_2$ conformal field theories,
+\arxiv{math/0101219v3}.
+\bibitem{LZ}
+H. Lin and H. Zheng,
+Fusion categories without pivotal structures, \arxiv{2612.20629}.
+\bibitem{Sc}
+G. Schaumann,
+Traces on module categories over fusion categories, \arxiv{1206.5716}.
+\bibitem{ShH}
+C. Shen, A hierarchy of fusion categories by pivotal height,
+\arxiv{2612.26109}.
+\bibitem{Sh}
+C. Shen, Relative pivotal heights and local-to-global obstructions
+in fusion categories,
+\href{https://hexagonmath.org/2612.03244v1}{Hexagon 2612.03244v1}, 2026.
+\end{thebibliography}
+\end{document}
